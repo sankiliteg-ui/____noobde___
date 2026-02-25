@@ -18,33 +18,12 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            padding: 40px 20px;
+            padding: 60px 20px;
             text-align: center;
             position: relative;
         }
 
-        /* Fixed DP Styling */
-        .profile-container {
-            margin-top: 50px;
-            margin-bottom: 20px;
-            z-index: 20;
-            display: block !important;
-        }
-        .dp-image {
-            width: 130px;
-            height: 130px;
-            border-radius: 50%;
-            border: 3px solid #ffd700;
-            object-fit: cover;
-            box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
-            animation: pulse-glow 2s infinite alternate;
-        }
-        @keyframes pulse-glow {
-            from { box-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
-            to { box-shadow: 0 0 30px rgba(255, 0, 127, 0.7); }
-        }
-
-        h1 { font-size: clamp(2.2rem, 10vw, 5.5rem); margin: 15px 0; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
+        h1 { font-size: clamp(2.2rem, 10vw, 5.5rem); margin: 0; font-weight: 800; text-transform: uppercase; line-height: 1.1; }
         .gold-gradient { 
             background: linear-gradient(45deg, #ffd700, #ff007f, #7a00ff); 
             background-size: 200% auto;
@@ -54,41 +33,46 @@
         }
         @keyframes shine { to { background-position: 200% center; } }
         
-        .overlay {
+        #message-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(0,0,0,0.98);
-            z-index: 10000;
-            display: none; 
+            z-index: 9999;
+            display: none;
             flex-direction: column;
             justify-content: flex-start;
             align-items: center;
             padding: 100px 20px 60px 20px;
             overflow-y: auto;
             box-sizing: border-box;
+            -webkit-overflow-scrolling: touch;
         }
 
         .hindi-line {
             font-family: 'Noto Sans Devanagari', sans-serif;
             font-size: 1.1rem;
             margin: 15px 0;
+            opacity: 0;
+            transform: translateY(30px);
             color: #ffd700;
             line-height: 1.6;
             max-width: 600px;
             width: 100%;
-            opacity: 0;
         }
 
         .osho-quote {
             color: #00e5ff !important;
             font-style: italic;
             border-left: 4px solid #ff007f;
-            padding: 20px;
+            padding-left: 15px;
             text-align: left;
+            margin: 25px 0;
             background: rgba(255,255,255,0.03);
+            padding: 20px;
             border-radius: 0 15px 15px 0;
         }
 
+        /* VIRUS BOX ON FIRST PAGE */
         .virus-box {
             border: 2px dashed #ff007f;
             background: rgba(255, 0, 127, 0.08);
@@ -98,41 +82,53 @@
             max-width: 500px;
             position: relative;
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            box-shadow: 0 0 20px rgba(255, 0, 127, 0.2);
         }
 
         .virus-box::before {
-            content: "⚠️ SYSTEM WARNING";
+            content: "⚠️ CRITICAL SYSTEM WARNING";
             position: absolute;
-            top: -12px; left: 50%; transform: translateX(-50%);
-            background: #ff007f; color: white; font-size: 0.75rem;
-            padding: 2px 15px; border-radius: 10px; font-weight: bold;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff007f;
+            color: white;
+            font-size: 0.75rem;
+            padding: 2px 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            white-space: nowrap;
         }
 
         .msg-btn {
             background: #ffd700;
             color: black;
             border: none;
-            padding: 18px 40px;
+            padding: 18px 45px;
             border-radius: 50px;
             font-weight: 800;
-            margin-top: 15px;
+            margin-top: 25px;
             cursor: pointer;
             box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
-            font-size: 1rem;
-            width: 280px;
-            z-index: 10;
+            font-size: 1.1rem;
+            transition: transform 0.2s;
         }
-
-        .btn-cyan {
-            background: #00e5ff;
-            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.4);
-        }
+        .msg-btn:active { transform: scale(0.95); }
 
         .close-btn {
             position: fixed;
             top: 20px; right: 25px;
             color: #ffd700; font-size: 3rem;
-            cursor: pointer; z-index: 10001;
+            cursor: pointer; z-index: 10000;
+        }
+
+        .emoji-sad {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0.4;
+            pointer-events: none;
         }
     </style>
 </head>
@@ -145,17 +141,11 @@
     </audio>
 
     <section id="main-hero">
-        <div class="profile-container">
-            <img src="an.jpeg" alt="ANKKU DII" class="dp-image" onerror="this.src='https://i.imgur.com/8Km9tLL.png'">
-        </div>
-
+        <div class="emoji-sad" style="top:10%; left:20%;">😔</div>
+        <div class="emoji-sad" style="bottom:20%; right:15%;">🥀</div>
         <p style="letter-spacing: 5px; font-weight: 300;">DEAREST MITTAR</p>
         <h1 class="reveal">HAPPY <br> <span class="gold-gradient">ADVANCE HOLI</span> <br> ANNU</h1>
-        
-        <button class="msg-btn reveal" onclick="openMsg('message-overlay')">ज़िंदगी और उत्सव 🌸</button>
-        <button class="msg-btn btn-cyan reveal" onclick="openMsg('real-talk-overlay')">Real Talk: Game Se Door 🎮</button>
-        
-        <button class="msg-btn reveal" style="margin-top: 30px; border: 2px solid white; background: rgba(255,255,255,0.1); color: white;" onclick="window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'})">Samajh Gayi 👍</button>
+        <button class="msg-btn" id="openBtn" onclick="showMsg()">ज़िंदगी और उत्सव 🌸</button>
     </section>
 
     <section id="virus-section">
@@ -164,31 +154,41 @@
                 तू चाहे दीवार बना ले या ब्लॉक की लिस्ट,<br>
                 मैं तो वो <b style="color:#ff007f;">'वायरस'</b> हूँ जो तेरे ख्यालों में भी घुस जाऊँगा।<br><br>
                 अन्नू, तूने मुझे ब्लॉक किया है, मेरे दिल को नहीं। ❤️<br><br>
-                <span style="color: #00e5ff; font-style: italic;">"आईडिया है, ब्लॉक का बायपास करूँगा... हाहाहा!"</span> 😎🔥
+                <span style="color: #00e5ff; font-style: italic;">"मेरे पास एक आईडिया तेरी ब्लॉक का बायपास है, मैं मैसेज करूँगा... हाहाहा!"</span> 😎🔥<br><br>
+                और हाँ, <b style="color:#ffd700;">अनब्लॉक कर दे</b> वरना तेरे घर के बाहर आकर 'अन्नू-अन्नू' चिल्लाऊँगा! 😂📢
             </p>
         </div>
     </section>
 
-    <div id="message-overlay" class="overlay">
-        <div class="close-btn" onclick="closeMsg('message-overlay')">&times;</div>
+    <div id="message-overlay">
+        <div class="close-btn" onclick="closeMsg()">&times;</div>
+        
         <div class="hindi-line osho-quote">
             <strong>ज़िंदगी और उत्सव</strong><br>
-            "ज़िंदगी कोई समस्या नहीं है जिसे सुलझाना हो, यह एक रहस्य है जिसे जीकर ही जाना जा सकता है।"
+            "ज़िंदगी कोई समस्या नहीं है जिसे सुलझाना हो, यह एक रहस्य है जिसे जीकर ही जाना जा सकता है। मत पूछ मंज़िल कहाँ है, बस हर कदम को उत्सव बना ले।"
         </div>
-        <div class="hindi-line">मैं जैसा हूँ वैसा ही रहता हूँ। दिखावे की आदत नहीं। 😔</div>
-        <div class="hindi-line" style="font-weight: bold; font-size: 1.4rem; color: #ff007f; text-align: center;">❤️</div>
-    </div>
 
-    <div id="real-talk-overlay" class="overlay">
-        <div class="close-btn" onclick="closeMsg('real-talk-overlay')">&times;</div>
-        <div class="hindi-line" style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 20px; opacity: 1;">
-            <h2 style="color: #ff007f; margin-top: 0;">REAL TALK 🗣️</h2>
-            <p>Main game mein nahi aa raha hoon... Kuch <span style="color: #00e5ff; font-weight: bold;">Personal Reasons</span> hain.</p>
-            <p style="font-size: 0.9rem; color: #aaa; font-style: italic; border-left: 3px solid #ff007f; padding-left: 10px;">"Competition diya hoon, toh busy hoon. Respect wahi hai."</p>
+        <div class="hindi-line">मैं कोई खास बनने की कोशिश नहीं करता, बस जैसा हूँ वैसा ही रहता हूँ। 😔</div>
+        <div class="hindi-line">दिखावे की आदत नहीं, और झूठे चेहरों से दूरी पसंद है।</div>
+        
+        <div class="hindi-line osho-quote">
+            <strong>वर्तमान का महत्व</strong><br>
+            "जो बीत गया वो सपना है, जो आने वाला है वो कल्पना है, बस यही 'पल' अपना है। साँस को देखो, यही तुम्हारा मंदिर है, यही तुम्हारा परमात्मा है।"
+        </div>
+
+        <div class="hindi-line">दुनिया क्या कहती है, इससे ज़्यादा मुझे अपनी ख़ामोशी सुकून देती है। 😶</div>
+        <div class="hindi-line">हाँ... हँस लेता हूँ, मस्ती भी करता हूँ, दिल खोलकर जीना जानता हूँ।</div>
+        <div class="hindi-line">जिससे जुड़ता हूँ, सच्चे दिल से जुड़ता हूँ... 🥀</div>
+        <div class="hindi-line">दुनियादारी की चालाकियों से खुद को बचाकर चलता हूँ।</div>
+        <div class="hindi-line">शायद इसी वजह से हर किसी को अच्छा नहीं लगता, मगर जो समझ जाते हैं मुझे... 🥺</div>
+
+        <div class="hindi-line" style="font-weight: bold; font-size: 1.4rem; color: #ff007f; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; text-align: center;">
+            उनके लिए मैं खुद को पूरी तरह लुटा देता हूँ ❤️
         </div>
     </div>
 
     <script>
+        // 1. THREE.JS BACKGROUND
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
         const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#bg'), antialias: true, alpha: true });
@@ -209,39 +209,43 @@
         }
         animate();
 
+        // 2. OVERLAY LOGIC
         const music = document.getElementById('bgMusic');
+        const overlay = document.getElementById('message-overlay');
 
-        function openMsg(id) {
-            const overlay = document.getElementById(id);
+        function showMsg() {
             overlay.style.display = 'flex';
-            
-            if (window.navigator.vibrate) window.navigator.vibrate(50);
-            if (music) music.play().catch(() => {});
+            if (music) music.play().catch(e => console.log("Music play blocked"));
 
-            // Forcing immediate visibility for Real Talk box
-            gsap.fromTo(`#${id} .hindi-line`, 
-                { opacity: 0, y: 20 }, 
-                { opacity: 1, y: 0, duration: 0.5, stagger: 0.2, ease: "power2.out" }
+            gsap.fromTo(".hindi-line", 
+                { opacity: 0, y: 30 }, 
+                { opacity: 1, y: 0, duration: 0.8, stagger: 0.6, ease: "power2.out" }
             );
             document.body.style.overflow = 'hidden';
         }
 
-        function closeMsg(id) {
-            document.getElementById(id).style.display = 'none';
+        function closeMsg() {
+            overlay.style.display = 'none';
             document.body.style.overflow = 'auto';
         }
 
+        // 3. SCROLL REVEAL (For Android Smoothness)
         gsap.registerPlugin(ScrollTrigger);
         gsap.utils.toArray(".reveal").forEach((elem) => {
             gsap.from(elem, {
-                scrollTrigger: { trigger: elem, start: "top 95%" },
-                opacity: 0, 
-                y: 20, 
-                duration: 0.8, 
-                ease: "power2.out"
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 0,
+                y: 50,
+                duration: 1.5,
+                ease: "power4.out"
             });
         });
 
+        // 4. RESIZE HANDLER
         window.addEventListener('resize', () => {
             camera.aspect = window.innerWidth/window.innerHeight;
             camera.updateProjectionMatrix();
